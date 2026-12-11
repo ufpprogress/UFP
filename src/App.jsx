@@ -1,26 +1,26 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ThemeProvider } from "./ThemeProvider";
-import { LanguageProvider } from "./components/context/LanguageProvider";
-import PaymentStatus from "./layout/PaymentStatus";
+import { ThemeProvider } from "./components/frontend/context/ThemeProvider";
+import { LanguageProvider } from "./components/frontend/context/LanguageProvider";
+import PaymentStatus from "./components/frontend/layout/PaymentStatus";
 import "./App.css";
-import Rules from "./components/rules-and-regulations/Rules";
-import Assistance from "./components/assistance/Assistance";
-import BoardMeetings from "./components/meetings/BoardMeetings";
-import AgendaSuggestion from "./components/agenda/AgendaSuggestion";
-import Schedule from "./components/ruling-schedule/schedule";
-import About from "./components/infos/About";
-import PastEvents from "./components/infos/PastEvents";
-import UpcomingEvents from "./components/infos/UpcomingEvents";
-import Contact from "./components/infos/Contact";
-import Donate from "./components/infos/Donate";
-import MemberLoginPage from "./components/member-home-page/MemberLoginPage";
-import MemberHome from "./components/member-home-page/MemberHome";
-import RequireActiveMember from "./components/member-home-page/RequireActiveMember";
-import PublicHomeRoute from "./components/member-home-page/PublicHomeRoute";
-import ResetPassword from "./components/member-home-page/ResetPassword";
-import MeetingSummary from "./components/meeting-summary/MeetingSummary";
-import SetPassword from "./components/member-home-page/SetPassword";
-import WithdrawalManager from "./components/withdraw/WithdrawalManager";
+import Rules from "./components/frontend/rules-and-regulations/Rules";
+import Assistance from "./components/frontend/assistance/Assistance";
+import BoardMeetings from "./components/frontend/meetings/BoardMeetings";
+import AgendaSuggestion from "./components/frontend/agenda/AgendaSuggestion";
+import Schedule from "./components/frontend/ruling-schedule/schedule";
+import About from "./components/frontend/infos/About";
+import PastEvents from "./components/frontend/infos/PastEvents";
+import UpcomingEvents from "./components/frontend/infos/UpcomingEvents";
+import Contact from "./components/frontend/infos/Contact";
+import Donate from "./components/frontend/infos/Donate";
+import MemberLoginPage from "./components/frontend/member-home-page/MemberLoginPage";
+import MemberHome from "./components/frontend/member-home-page/MemberHome";
+import RequireActiveMember from "./components/frontend/member-home-page/RequireActiveMember";
+import PublicHomeRoute from "./components/frontend/member-home-page/PublicHomeRoute";
+import ResetPassword from "./components/frontend/member-home-page/ResetPassword";
+import MeetingSummary from "./components/frontend/meeting-summary/MeetingSummary";
+import SetPassword from "./components/frontend/member-home-page/SetPassword";
+import WithdrawalManager from "./components/frontend/withdraw/WithdrawalManager";
 const App = () => {
   return (
     <ThemeProvider>

@@ -1,17 +1,33 @@
-# React + Vite
+# UFP
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Project structure
 
-Currently, two official plugins are available:
+- `src/components/frontend/` contains the React UI, page components, navigation, translations, styles, data, layout, theme context, and Supabase client.
+- `src/components/backend/` contains the FastAPI RAG service, its `text.txt` document corpus, and Python requirements.
+- `supabase/` contains SQL setup scripts for the hosted Supabase backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run the frontend
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run the RAG API
 
-## Expanding the Oxlint configuration
+Install the Python dependencies:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-"# UFP" 
+```sh
+pip install -r src/components/backend/requirements.txt
+```
+
+Set `API_KEY` in the project-root `.env.local` file. Set `FRONTEND_ORIGINS` there when the frontend is served from a non-default origin. Start the API from the project root:
+
+```sh
+uvicorn search:app --app-dir src/components/backend --host 0.0.0.0 --port 8000
+```
+
+The RAG service reads its document corpus from `src/components/backend/text.txt`.
+For a deployed frontend, set `VITE_RAG_API_URL` to the backend service's public
+origin when building the frontend. Set `FRONTEND_ORIGINS` on the backend to the
+frontend's public origin so the browser can call the API.
