@@ -29,7 +29,7 @@ const AgendaSuggestion = () => {
         // RLS decides which agenda rows this signed-in member may read.
         const { data, error } = await supabase
           .from("agenda_posts")
-          .select("id, owner_id, title, description, created_at")
+          .select("id, owner_id, agenda_title, description, created_at")
           .order("created_at", { ascending: false });
 
         if (error) {
@@ -110,12 +110,12 @@ const AgendaSuggestion = () => {
         const { data: updatedPost, error } = await supabase
           .from("agenda_posts")
           .update({
-            title: postData.title,
+            agenda_title: postData.agenda_title,
             description: postData.description,
           })
           .eq("id", editingPost.id)
           .eq("owner_id", member.id)
-          .select("id, owner_id, title, description, created_at")
+          .select("id, owner_id, agenda_title, description, created_at")
           .single();
 
         if (error) {
@@ -143,10 +143,10 @@ const AgendaSuggestion = () => {
           .from("agenda_posts")
           .insert({
             owner_id: member.id,
-            title: postData.title,
+            agenda_title: postData.agenda_title,
             description: postData.description,
           })
-          .select("id, owner_id, title, description, created_at")
+          .select("id, owner_id, agenda_title, description, created_at")
           .single();
 
         if (error) {
@@ -246,7 +246,7 @@ const AgendaSuggestion = () => {
   return (
     <div className="agenda-container">
       <header className="agenda-header">
-        <h2>{t.agenda.title}</h2>
+        <h2>{t.agenda.agenda_title}</h2>
 
         {canAdd && !showForm && (
           <button
@@ -285,7 +285,7 @@ const AgendaSuggestion = () => {
           <div className="agenda-grid">
             {posts.map((post) => (
               <div className="agenda-card" key={post.id}>
-                <h3>{post.title}</h3>
+                <h3>{post.agenda_title}</h3>
 
                 <p>{post.description}</p>
 
