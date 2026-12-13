@@ -3,7 +3,7 @@ const now = new Date();
 const year = now.getFullYear();
 
 const month = now.toLocaleString("fr-FR", { month: "long" });
-const formattedMonth = month.charAt(0).toUpperCase() + month.slice(1);
+const formattedMonth = month.charAt(0).toUpperCase() + month.slice(1);   
 
 const fr = {
 

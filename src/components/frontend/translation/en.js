@@ -8,7 +8,7 @@ const en = {
 
     // Title
     header : {
-        title: "UNION FOR PROGRESS"
+        title: "UNION FOR PROGRESS"  
     },
 
     // Navigation bar
@@ -62,13 +62,16 @@ password_reset : {
 // About Page
 about_page : {
 the_story: "The Story",
-the_story_content: ``,
 who_we_are: "Who We Are",
-whoe_we_are_content: ``,
 what_we_do: "What We Do",
-what_we_do_content: ``,
 our_mission: "Our Mission",
-our_mission_content: ``
+},
+
+// About Page Content
+
+about_page_content : {
+    
+
 },
 
 // Event Page
