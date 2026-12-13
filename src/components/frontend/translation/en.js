@@ -70,7 +70,101 @@ our_mission: "Our Mission",
 // About Page Content
 
 about_page_content : {
-    
+    the_story: {
+        title: `Five Friends. One Tragedy. One Purpose`,
+        section_1: `UFP – Union for Progress was founded in 2017 from a simple but
+                powerful belief: no one should have to face life’s most
+                difficult moments alone.`,
+        section_2: `Our story began following the tragic loss of a friend in an
+                accident in Ohio. Five friends in New York were deeply affected
+                by the news, particularly by the thought of the family grieving
+                the loss of their loved one. Wanting to help bring him home so
+                his mother could see her son one last time, the five friends
+                came together and contributed what they could. Within minutes,
+                they had raised $450.`,
+        section_3: `Although the amount was modest, the meaning behind that
+                contribution was immeasurable. It represented compassion,
+                friendship, solidarity, and the understanding that when one
+                person suffers, the entire community should feel a
+                responsibility to help.`,
+        section_4: ` That experience inspired an important question: Why should we
+                wait for another tragedy before coming together? From that
+                question, UFP was born.`,
+        section_5: ` What began as an act of kindness among five friends evolved into  
+                a collective commitment to support one another, celebrate life’s
+                milestones, respond to hardship, and extend a helping hand
+                beyond our immediate circle.`,
+        section_6: `Since 2017, UFP has grown into a community built around shared
+                responsibility and humanitarian service. Through the consistent
+                contributions and dedication of its members, we have supported
+                families during difficult times, celebrated marriages and new
+                births, contributed to religious and community initiatives,
+                supported clean-water projects in Africa, and extended
+                assistance to people affected by hardship, displacement, and
+                other challenging circumstances.`,
+        section_7:`Our strength is not measured by the amount of money we raise,
+                but by the lives we touch and the difference we make. Today, UFP
+                represents something greater than an organization. It represents
+                a family, a shared responsibility, and a lasting promise to
+                stand together.`,
+        section_8: ` We believe that progress begins when people care enough to act.`,
+        section_9: `Five friends. One tragedy. $450.`,
+        section_10: ` A vision that continues to grow. That is our story. That is our
+                foundation. That is UFP.`,
+
+    },
+
+    who_we_are:{
+        section_1: `UFP – Union for Progress is a community-driven organization
+                founded on the principles of unity, solidarity, compassion, and
+                collective responsibility. We are individuals who believe that
+                helping others is not simply an act of generosity; it is a
+                responsibility we share as members of a wider human family.`,
+        section_2:`Our organization brings people together around a common
+                commitment which is to support one another, uplift vulnerable
+                communities, and contribute to initiatives that improve people’s
+                lives. We are a community that celebrates together, grieves
+                together, and stands together when challenges arise. Members
+                contribute regularly, not because they expect personal rewards,
+                but because they believe in the power of collective giving and
+                the importance of being there for others.`,
+        section_3: `Our work is guided by faith, humanity, and the belief that every
+                sincere act of kindness has value. We are more than members. We
+                are a family united by purpose.`,
+
+    },
+
+    what_we_do: {
+        section_1: `At UFP, our work is centered on strengthening communities,
+                supporting families, and responding to humanitarian needs.`,
+        section_2: `Our activities are organized around the following areas:`,
+        list_1: `Member, Family and Community Support`,
+        list_2: `Assistance to families following the loss of a loved one.`,
+        list_3: `Support and recognition during marriages.`,
+        list_4: `Celebrate the birth of newborn children.`,
+        list_5: `Provide assistance during unexpected personal and family
+                  hardships.`,
+        list_6: `Humanitarian Assistance`,
+        list_7: `Provide clean water and community development.`,
+        list_8: `Build partnerships with other nonprofit organizations and
+                  community institutions to expand our collective impact.`,
+        list_9: ` Promote a culture of generosity, accountability, compassion,
+                  and shared responsibility.`
+
+    },
+
+    our_mission: {
+
+        section_1: `Our mission is to bring people together through unity, mutual
+                support, and humanitarian service, providing assistance to
+                individuals and families facing difficult circumstances while
+                promoting community development and social well-being.`,
+        section_2: `We are committed to making a difference, regardless of how big
+                or small the contribution may be. Because we believe that when
+                people unite around a common purpose, meaningful change becomes
+                possible.`
+
+    },
 
 },
 
