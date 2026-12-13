@@ -110,7 +110,7 @@ const AgendaSuggestion = () => {
         const { data: updatedPost, error } = await supabase
           .from("agenda_posts")
           .update({
-            agenda_title: postData.agenda_title,
+            agenda_title: postData.title,
             description: postData.description,
           })
           .eq("id", editingPost.id)
@@ -143,7 +143,7 @@ const AgendaSuggestion = () => {
           .from("agenda_posts")
           .insert({
             owner_id: member.id,
-            agenda_title: postData.agenda_title,
+            agenda_title: postData.title,
             description: postData.description,
           })
           .select("id, owner_id, agenda_title, description, created_at")
