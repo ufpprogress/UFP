@@ -1,0 +1,93 @@
+1. RAG evaluation questions
+A. Organization history
+1. When was UFP founded?
+2. What does UFP stand for?
+3. How many friends were involved in founding UFP?
+4. What inspired the creation of UFP?
+5. Where did the founding story of UFP begin?
+6. What happened to the friend whose death inspired UFP?
+7. How much money did the five friends initially raise?
+8. What was the purpose of the first $450 contribution?
+9. What question inspired the five friends to establish UFP?
+10. How did UFP evolve from its original founding initiative?
+B. Organization identity
+11. What is UFP?
+12. What are the core values of UFP?
+13. What does UFP believe about helping others?
+14. Why does UFP consider itself a family rather than simply an organization?
+15. What kind of culture does UFP promote among its members?
+16. Why do UFP members contribute regularly?
+17. What motivates UFP members to support others?
+18. What is UFP's guiding philosophy?
+19. How does UFP define collective responsibility?
+C. Mission and objectives
+20. What is the mission of UFP?
+21. What are the main objectives of UFP?
+22. How does UFP intend to support vulnerable individuals and families?
+23. What role does community development play in UFP's mission?
+24. Why does UFP support clean-water projects?
+25. What types of community initiatives does UFP seek to support?
+26. How does UFP intend to expand its humanitarian impact?
+27. What values does UFP want to promote through its activities?
+D. Member, family and community support
+28. How does UFP support its members and their families?
+29. Does UFP provide assistance to families following the death of a loved one?
+30. How does UFP recognize marriages among its members?
+31. Does UFP celebrate the birth of newborn children?
+32. What happens when a member experiences unexpected personal hardship?
+33. What is UFP's approach to mutual support?
+34. Does UFP only support its members, or does it also support the wider community?
+E. Humanitarian assistance
+35. Who benefits from UFP's humanitarian assistance?
+36. What types of hardship does UFP seek to address?
+37. Does UFP support people affected by poverty?
+38. How does UFP approach assistance to displaced individuals and families?
+39. Does UFP provide support to people who have lost their homes?
+40. What principles guide UFP's humanitarian activities?
+41. Why does UFP believe everyone deserves dignity and compassion?
+F. Clean water and community development
+42. What is UFP's involvement in clean-water initiatives?
+43. In which continent does UFP support clean-water projects?
+44. What types of clean-water infrastructure does UFP support?
+45. Why does UFP consider access to clean drinking water important?
+46. How does UFP believe clean-water projects benefit communities?
+47. What is the relationship between clean water and community development?
+G. Religious support and partnerships
+48. What types of religious institutions does UFP support?
+49. Why does UFP recognize the importance of religious institutions?
+50. Does UFP contribute to mosque initiatives?
+51. What types of organizations does UFP seek to partner with?
+52. How does UFP view other nonprofit organizations?
+53. Why does UFP believe collaboration is important?
+54. How can partnerships increase UFP's humanitarian impact?
+55. What does UFP hope to inspire in future generations?
+
+2. More challenging questions
+These questions are particularly useful because they require your RAG system to retrieve information from multiple knowledge entries rather than simply matching a title.
+#	Question
+56	How did a personal tragedy transform into a humanitarian organization?
+57	What similarities exist between UFP's founding story and its current mission?
+58	How does UFP demonstrate collective responsibility through its activities?
+59	What are the different ways UFP supports people during important life events?
+60	How does UFP balance supporting its members with helping people outside its membership?
+61	What connections exist between UFP's core values and its humanitarian initiatives?
+62	How does UFP contribute to community well-being beyond financial assistance?
+63	Why does UFP believe that even small contributions can create meaningful change?
+64	How do UFP's clean-water initiatives reflect its broader mission?
+65	How can collaboration with other organizations help UFP achieve its objectives?
+
+3. Questions your RAG should NOT be able to answer
+This is particularly important. A good RAG system should know when information is missing instead of inventing answers.
+
+I recommend testing these questions too.
+#	Question	Expected behavior
+66	How many active members does UFP currently have?	
+67	Who is the current president of UFP?	
+68	Where is UFP's headquarters located?	
+69	What is UFP's annual membership fee?	
+70	How much money does UFP contribute monthly?	
+71	What is the organization's official website?	
+72	How many wells has UFP constructed in Africa?	
+73	What are the requirements for becoming a UFP member?	
+74	What is the organization's annual budget?	
+75	When was UFP's next annual general meeting?	

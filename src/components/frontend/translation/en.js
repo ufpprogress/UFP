@@ -180,7 +180,7 @@ about_page_content : {
 
 // Event Page
 past_event : {
-title: "Explore Events, Gatherings, Conversations, And Moments That Have Brought Our Community Together.",
+title: "Explore Events, Donations, Gatherings, Conversations, And Moments That Have Brought Our Community Together.",
 year_selection: "Select a year to see events"
 },
 

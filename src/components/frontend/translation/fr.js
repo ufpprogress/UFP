@@ -127,7 +127,7 @@ about_page_content : {
 
 // Page des événements
 past_event : {
-title: "Découvrez les événements, les rassemblements, les échanges et les moments qui ont rapproché notre communauté.",
+title: "Découvrez les événements, les donations, les rassemblements, les échanges et les moments qui ont rapproché notre communauté.",
 year_selection: "Sélectionnez une année pour voir les événements"
 },
 

@@ -29,12 +29,23 @@ const PastEventCard = ({ event }) => {
 
   return (
     <article className="past-event-card">
-      <img
-        className="past-event-image"
-        src={event.image}
-        alt={event.imageAlt}
-        loading="lazy"
-      />
+      {event.video ? (
+        <video
+          className="past-event-image"
+          src={event.video}
+          aria-label={event.title}
+          controls
+          playsInline
+          preload="metadata"
+        />
+      ) : (
+        <img
+          className="past-event-image"
+          src={event.image}
+          alt={event.imageAlt}
+          loading="lazy"
+        />
+      )}
       <div className="past-event-content">
         <time dateTime={event.date}>{formatEventDate(event.date)}</time>
         <h4>{event.title}</h4>
