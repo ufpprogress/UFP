@@ -9,6 +9,8 @@ from pydantic import BaseModel
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+from document import organization_knowledge
+
 
 
 # QuestioWhat it tests
@@ -26,7 +28,7 @@ from dotenv import load_dotenv
 # 12	How much referral bonus is paid for a senior position, and when is it paid?	Multi-chunk retrieval
 
 # Load environment variables from .env
-env_path = Path(__file__).resolve().parents[3] / ".env.local"
+env_path = Path(__file__).resolve().parents[3] / ".env.local"  
 load_dotenv(env_path)
 
 
@@ -38,9 +40,40 @@ if not api_key:
 # Create and retrieve a Cohere API key from os.cohere.ai
 co = cohere.Client(api_key)
 
-text = Path(__file__).with_name("text.txt").read_text(encoding="utf-8")
-texts = [part.strip() for part in text.split(".") if part.strip()]
+# text = Path(__file__).with_name("text.txt").read_text(encoding="utf-8")
+# texts = [part.strip() for part in text.split(".") if part.strip()]
 
+all_documents = []
+
+for document_type, documents in organization_knowledge.items():
+
+    for document in documents:
+        all_documents.append({
+            **document,
+            "document_type": document_type
+        })
+# print(all_documents)
+
+texts_to_embed = [
+    f"Title: {doc['title']}\n"
+    f"Content: {doc['content']}"
+    for doc in all_documents
+]
+
+# print(texts_to_embed)
+
+texts = []
+
+for text in texts_to_embed:
+    chunks = [
+        part.strip()
+        for part in text.split(".")
+        if part.strip()
+    ]
+
+    texts.extend(chunks)
+
+# print(texts_1)
 
 response = co.embed(
     texts=texts,

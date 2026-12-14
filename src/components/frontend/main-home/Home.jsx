@@ -35,19 +35,10 @@ const Home = () => {
           <section className="home-copy" aria-labelledby="home-headline">
             <div>
               <h2 id="home-headline">
-                Building a stronger
+                {t.home_page.title}
                 <br />
-                brotherhood, together.
               </h2>
-              <p>
-                Explore events open to members and visitors, learn about Union
-                for Progress, and find member resources and support. Explore
-                events open to members and visitors, learn about Union for
-                Progress, and find member resources and support. Lorem ipsum
-                dolor sit amet consectetur adipisicing elit. Fugit magni labore
-                at autem delectus modi facere quam dolorem doloribus non ab quas
-                dignissimos dolorum impedit, quis obcaecati. Illum, iste ipsam.
-              </p>
+              <p>{t.home_page.description}</p>
             </div>
             <div className="home-actions">
               <Link

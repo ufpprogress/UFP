@@ -29,8 +29,8 @@ const Header = ({ isMemberView = false }) => {
       window.alert("Please enter a question.");
       return;
     }
-
-    setQuery(" ");
+    // {t.navigation.search.placeholder}
+    setQuery("");
     setIsSearching(true);
     try {
       const response = await fetch(`${RAG_API_URL}/ask`, {
@@ -138,12 +138,7 @@ const Header = ({ isMemberView = false }) => {
           >
             {language === "en" ? "Français" : "English"}
           </button>
-          {/* <li>
-            <select name="" id="">
-              <option value="1">English</option>
-              <option value="2">French</option>  
-            </select>
-          </li> */}
+
           <li>
             <button
               className="theme-switch"

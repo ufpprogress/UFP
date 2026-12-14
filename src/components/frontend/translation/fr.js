@@ -35,8 +35,21 @@ const fr = {
 // Page d'accueil
 
 home_page: {
-    title: "Construisons ensemble une fraternité plus forte.",
-    description: "Découvrez les événements ouverts aux membres et aux visiteurs, apprenez-en davantage sur Union for Progress et accédez aux ressources et au soutien destinés aux membres. Découvrez les événements ouverts aux membres et aux visiteurs, apprenez-en davantage sur Union for Progress et accédez aux ressources et au soutien destinés aux membres.",
+    title: "De cinq amis à une communauté plus forte.",
+    description: `UFP – Union for Progress est une communauté unie par la foi,
+                la compassion, la solidarité et un engagement commun envers
+                l'humanité. Ce qui a commencé en 2017 avec cinq amis et
+                seulement 450 dollars est devenu une communauté engagée,
+                fondée sur la conviction que personne ne devrait affronter
+                seul les défis de la vie. Dans les moments de deuil, de
+                difficulté et de célébration, nous restons unis, nous nous
+                soutenons mutuellement et tendons la main à ceux qui en ont
+                besoin. Notre engagement va au-delà de notre propre
+                communauté : nous soutenons les familles vulnérables,
+                faisons avancer des initiatives humanitaires, investissons
+                dans le développement communautaire et contribuons à
+                transformer des vies grâce à des projets tels que l'accès
+                à l'eau potable.`,
     member_login: "Connexion des membres",
     join_us: "Rejoignez-nous",
     footer: `©${year} UFP. Tous droits réservés`
