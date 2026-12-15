@@ -12,21 +12,6 @@ from dotenv import load_dotenv
 from document import organization_knowledge
 
 
-
-# QuestioWhat it tests
-# 1	How many annual leave days does an employee receive?	Basic retrieval
-# 2	What are the requirements for working remotely?	Multiple facts
-# 3	Can an employee claim reimbursement for a $220 hotel room per night?	Numerical reasoning
-# 4	How many days of sick leave can be carried forward?	Precise retrieval
-# 5	An employee has worked for 8 months. Can they request remote work and annual leave?	Multi-condition reasoning
-# 6	What happens if an employee receives a performance rating of 2?	Policy retrieval
-# 7	An employee spends $350 on an ergonomic chair. Can they claim the full amount?	Numerical reasoning
-# 8	What happens if an employee leaves within three months after completing an externally funded certification?	Conditional reasoning
-# 9	How quickly must an employee report a suspected security incident?	Exact fact retrieval
-# 10 Does TechNova provide free gym memberships?	Unanswerable question / hallucination test
-# 11	An employee has a rating of 5. Are they guaranteed a salary increase?	Exception handling
-# 12	How much referral bonus is paid for a senior position, and when is it paid?	Multi-chunk retrieval
-
 # Load environment variables from .env
 env_path = Path(__file__).resolve().parents[3] / ".env.local"  
 load_dotenv(env_path)
@@ -40,8 +25,6 @@ if not api_key:
 # Create and retrieve a Cohere API key from os.cohere.ai
 co = cohere.Client(api_key)
 
-# text = Path(__file__).with_name("text.txt").read_text(encoding="utf-8")
-# texts = [part.strip() for part in text.split(".") if part.strip()]
 
 all_documents = []
 
@@ -54,17 +37,12 @@ for document_type, documents in organization_knowledge.items():
         })
 # print(all_documents)
 
-texts_to_embed = [
-    f"Title: {doc['title']}\n"
-    f"Content: {doc['content']}"
-    for doc in all_documents
-]
-
-# print(texts_to_embed)
-
 texts = []
+chunk_titles = []
+chunk_sources = []
 
-for text in texts_to_embed:
+for document in all_documents:
+    text = f"Title: {document['title']}\nContent: {document['content']}"
     chunks = [
         part.strip()
         for part in text.split(".")
@@ -72,8 +50,10 @@ for text in texts_to_embed:
     ]
 
     texts.extend(chunks)
+    chunk_titles.extend([document["title"]] * len(chunks))
+    chunk_sources.extend([document["source"]] * len(chunks))
 
-# print(texts_1)
+# print(texts)
 
 response = co.embed(
     texts=texts,
@@ -100,9 +80,14 @@ def search(query, number_of_results=3):
 
     distances, similar_item_ids = index.search(np.float32([query_embed]), number_of_results)
 
+    matched_item_ids = similar_item_ids[0]
     texts_np = np.array(texts)
-    results = pd.DataFrame(data={'texts': texts_np[similar_item_ids[0]],
-                                 'distances': distances[0]})
+    results = pd.DataFrame(data={
+        "texts": texts_np[matched_item_ids],
+        "titles": np.array(chunk_titles)[matched_item_ids],
+        "sources": np.array(chunk_sources)[matched_item_ids],
+        "distances": distances[0],
+    })
 
     # print(f"query: {query} \nNearest neighbords")
     return results
@@ -112,7 +97,7 @@ def search(query, number_of_results=3):
 app = FastAPI()
 frontend_origins = os.getenv(
     "FRONTEND_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173,https://main.dr9gx9ipvfo6y.amplifyapp.com",
+    "http://localhost:5173,http://127.0.0.1:5173,https://ufp-frontend-whty.onrender.com",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -146,11 +131,18 @@ def ask_question(data: Question):
         documents=docs_dict
     )
 
+    sources = (
+        answer[["titles", "sources"]]
+        .drop_duplicates()
+        .rename(columns={"titles": "title", "sources": "source"})
+        .to_dict(orient="records")
+    )
 
     # Return answer as JSON
     return {
         "question": user_question,
-        "answer": str(response.text)
+        "answer": str(response.text),
+        "sources": sources,
     }
 
 

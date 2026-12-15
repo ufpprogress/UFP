@@ -138,15 +138,7 @@ const pastEvents = [
     image: "/member-photo1.jpeg",
     imageAlt: "Community members taking part in a group discussion",
   },
-  {
-    id: "neighborhood-barbecue-2024",
-    date: "2023-07-13",
-    title: "Neighborhood Barbecue",
-    description:
-      "Families and neighbors enjoyed a summer get-together and made time to connect with one another.",
-    image: "/barbecue-place.jpeg",
-    imageAlt: "Outdoor gathering space by the water",
-  },
+  
 ];
 
 export default pastEvents

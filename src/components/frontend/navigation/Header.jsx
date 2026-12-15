@@ -50,7 +50,14 @@ const Header = ({ isMemberView = false }) => {
         throw new Error("The search service returned no answer.");
       }
 
-      window.alert(result.answer);
+      const sources = Array.isArray(result.sources)
+        ? result.sources
+            .map(({ title, source }) => `${title} (${source})`)
+            .join("\n")
+        : "";
+      window.alert(
+        `${result.answer}${sources ? `\n\nSources:\n${sources}` : ""}`,
+      );
     } catch (error) {
       console.error("RAG search failed:", error);
       const message =
