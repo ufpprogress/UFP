@@ -30,7 +30,7 @@ organization_knowledge = {
             "id": "HOO1-1",
             "title": "UFP total active member",
             "content" : (
-                "As of" + " " + today + ", " + "UFP has 32 active members."
+                "As of" + " " + today + ", " + "UFP has 31 active members."
             ),
 
             "source" : "UFP handbook"
@@ -39,7 +39,7 @@ organization_knowledge = {
             "id": "HOO1-2",
             "title": "UFP current president",
             "content" : (
-                "As of" + " " + today + ", " + " Mamadou Pathe is UFP current president."
+                "As of" + " " + today + ", " + " Mamadou Pathe (Somasagni) is UFP current president."
             ),
 
             "source" : "UFP handbook"
@@ -76,6 +76,24 @@ organization_knowledge = {
             "title": "Meeting info",
             "content" : (
                 "UFP meetings are held once a month either in person or online."
+            ),
+
+            "source" : "UFP handbook"
+        },
+        {
+            "id": "HOO1-7",
+            "title": "How to become a member",
+            "content" : (
+                "Please contact us through the contact page."
+            ),
+
+            "source" : "UFP handbook"
+        },
+        {
+            "id": "HOO1-8",
+            "title": "How to make a donation",
+            "content" : (
+                "A donation can be done through the donation page."
             ),
 
             "source" : "UFP handbook"
