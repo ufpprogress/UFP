@@ -2,20 +2,20 @@
 const workImages = [
 
   {
-    src: "/forage-Gambia.jpg",
+    src: "/well-in-Gambia/ufp-well-donation.jpg",
     alt: "Outdoor community gathering space",
     objectFit: "contain",
     objectPosition: "center",
     marginTop: "0",
-    description:"Contruction of a well in a remote village in Gambia. In addition to the well, UFP offered and implemented a storage water tank and a solar panels for off-grid water supply." 
+    descriptionKey:"gambiaWell" 
   },
   {
-    src: "/member-photo.jpg",
+    src: "/donation-Guinea/ufp-rice-donation-Guinea.jpg",
     alt: "Outdoor community gathering space", 
-    objectFit: "cover",
+    objectFit: "contain",
     objectPosition: "center",
     marginTop: "0",
-    description: ""
+    descriptionKey: "memberPicture"
   },
 ];
 

@@ -41,7 +41,7 @@ const pastEvents = [
 
   {
     id: "Whitestone bridge barbecue and soccer tournament",
-    date: "2024-08-16",
+    date: "2023-08-16",
     title: "Whitestone bridge barbecue and soccer tournament",
     description:
       "",
@@ -50,7 +50,7 @@ const pastEvents = [
   },
   {
     id: "Whitestone bridge barbecue and soccer tournament",
-    date: "2024-08-16",
+    date: "2023-08-16",
     title: "Sharing beautiful moment with the community",
     description:
       "",
@@ -59,8 +59,8 @@ const pastEvents = [
   },
   {
     id: "Whitestone bridge barbecue and soccer tournament",
-    date: "2024-08-16",
-    title: "Unforgetable moment",
+    date: "2023-08-16",
+    title: "Unforgettable moment",
     description:
       "",
     image: "/whitestone-bridge-barbecue-and-soccer/image4.jpg",
@@ -68,7 +68,7 @@ const pastEvents = [
   },
   {
     id: "Whitestone bridge barbecue and soccer tournament",
-    date: "2024-08-16",
+    date: "2023-08-16",
     title: "Preparing the food to be shared with others",
     description:
       "",
@@ -77,7 +77,7 @@ const pastEvents = [
   },
   {
     id: "Whitestone bridge barbecue and soccer tournament",
-    date: "2024-08-16",
+    date: "2023-08-16",
     title: "Serving the food to the players and guests",
     description:
       "",
@@ -86,7 +86,7 @@ const pastEvents = [
   },
    {
     id: "summer-community-gathering-2025",
-    date: "2024-08-16",
+    date: "2023-08-16",
     title: "Whitestone bridge barbecue and soccer tournament",
     description:
       "",

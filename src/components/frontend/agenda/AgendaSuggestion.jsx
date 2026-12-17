@@ -6,6 +6,10 @@ import supabase from "../lib/supabase";
 import { useLanguage } from "../context/LanguageContext";
 import "./agenda.css";
 
+import ThumbUpAltIcon from "@mui/icons-material/ThumbUpAlt";
+
+const total = 32;
+
 const AgendaSuggestion = () => {
   const member = useMember();
   const canAdd = can(member.role, "add", "agenda");
@@ -18,6 +22,8 @@ const AgendaSuggestion = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [deletingPostId, setDeletingPostId] = useState(null);
+  const [likeError, setLikeError] = useState("");
+  const [likingPostId, setLikingPostId] = useState(null);
 
   const { t } = useLanguage();
 
@@ -36,6 +42,25 @@ const AgendaSuggestion = () => {
           if (isCurrent) setLoadError(error.message);
           return;
         }
+
+        let likeSummaries = [];
+        if (data.length > 0) {
+          const { data: summaryData, error: summaryError } = await supabase.rpc(
+            "get_agenda_post_like_summary",
+            { p_post_ids: data.map((post) => post.id) },
+          );
+
+          if (summaryError) {
+            if (isCurrent) setLoadError(summaryError.message);
+            return;
+          }
+
+          likeSummaries = summaryData;
+        }
+
+        const likeSummaryByPost = new Map(
+          likeSummaries.map((summary) => [summary.agenda_post_id, summary]),
+        );
 
         const ownerIds = [...new Set(data.map((post) => post.owner_id))];
         let authors = [];
@@ -68,6 +93,8 @@ const AgendaSuggestion = () => {
               ownerId: post.owner_id,
               ownerName: ownerNames.get(post.owner_id),
               datePosted: post.created_at,
+              likeCount: likeSummaryByPost.get(post.id)?.like_count ?? 0,
+              likedByMe: likeSummaryByPost.get(post.id)?.liked_by_me ?? false,
             })),
           );
         }
@@ -90,6 +117,55 @@ const AgendaSuggestion = () => {
       isCurrent = false;
     };
   }, []);
+
+  const handleLike = async (post) => {
+    if (post.ownerId === member.id || likingPostId !== null) return;
+
+    setLikeError("");
+    setLikingPostId(post.id);
+
+    try {
+      const request = post.likedByMe
+        ? supabase
+            .from("agenda_post_likes")
+            .delete()
+            .eq("agenda_post_id", post.id)
+            .eq("member_id", member.id)
+        : supabase.from("agenda_post_likes").insert({
+            agenda_post_id: post.id,
+            member_id: member.id,
+          });
+      const { error } = await request;
+
+      if (error) {
+        setLikeError(error.message);
+        return;
+      }
+
+      setPosts((previousPosts) =>
+        previousPosts.map((existingPost) =>
+          existingPost.id === post.id
+            ? {
+                ...existingPost,
+                likeCount: Math.max(
+                  0,
+                  existingPost.likeCount + (post.likedByMe ? -1 : 1),
+                ),
+                likedByMe: !post.likedByMe,
+              }
+            : existingPost,
+        ),
+      );
+    } catch (error) {
+      setLikeError(
+        error instanceof Error
+          ? error.message
+          : "An unexpected error occurred while updating the like.",
+      );
+    } finally {
+      setLikingPostId(null);
+    }
+  };
 
   // Add or update an agenda post
   const handleSave = async (postData) => {
@@ -162,6 +238,8 @@ const AgendaSuggestion = () => {
               .filter(Boolean)
               .join(" "),
             datePosted: insertedPost.created_at,
+            likeCount: 0,
+            likedByMe: false,
           },
           ...previousPosts,
         ]);
@@ -274,6 +352,7 @@ const AgendaSuggestion = () => {
         {deleteError && (
           <p role="alert">Could not delete agenda post: {deleteError}</p>
         )}
+        {likeError && <p role="alert">Could not update like: {likeError}</p>}
 
         {isLoading ? (
           <p role="status">Loading agenda posts...</p>
@@ -298,33 +377,55 @@ const AgendaSuggestion = () => {
                     : "Unknown"}
                 </small>
 
-                {/* Owners alone get edit and delete controls for their posts. */}
-                {can(member.role, "edit", "agenda", {
-                  userId: member.id,
-                  ownerId: post.ownerId,
-                }) && (
-                  <div className="agenda-actions">
-                    <button
-                      onClick={() => handleEdit(post)}
-                      disabled={deletingPostId === post.id}
-                    >
-                      {t.agenda.create_agenda.edit}
-                    </button>
-                    {can(member.role, "delete", "agenda", {
-                      userId: member.id,
-                      ownerId: post.ownerId,
-                    }) && (
+                <div className="agenda-actions">
+                  <button
+                    type="button"
+                    className="like"
+                    onClick={() => handleLike(post)}
+                    disabled={
+                      post.ownerId === member.id || likingPostId !== null
+                    }
+                    aria-pressed={post.likedByMe}
+                    aria-label={
+                      post.ownerId === member.id
+                        ? `Your post, ${post.likeCount} likes`
+                        : post.likedByMe
+                          ? "Unlike agenda post"
+                          : "Like agenda post"
+                    }
+                  >
+                    <ThumbUpAltIcon aria-hidden="true" />
+                    {post.likeCount > 0 ? post.likeCount : " "}
+                  </button>
+
+                  {/* Owners alone get edit and delete controls for their posts. */}
+                  {can(member.role, "edit", "agenda", {
+                    userId: member.id,
+                    ownerId: post.ownerId,
+                  }) && (
+                    <div className="agenda-owner-actions">
                       <button
-                        onClick={() => handleDelete(post)}
+                        onClick={() => handleEdit(post)}
                         disabled={deletingPostId === post.id}
                       >
-                        {deletingPostId === post.id
-                          ? "Deleting..."
-                          : t.agenda.create_agenda.delete}
+                        {t.agenda.create_agenda.edit}
                       </button>
-                    )}
-                  </div>
-                )}
+                      {can(member.role, "delete", "agenda", {
+                        userId: member.id,
+                        ownerId: post.ownerId,
+                      }) && (
+                        <button
+                          onClick={() => handleDelete(post)}
+                          disabled={deletingPostId === post.id}
+                        >
+                          {deletingPostId === post.id
+                            ? "Deleting..."
+                            : t.agenda.create_agenda.delete}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>

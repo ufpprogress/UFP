@@ -36,22 +36,26 @@ const fr = {
 
 home_page: {
     title: "De cinq amis à une communauté plus forte.",
-    description: `UFP – Union for Progress est une communauté unie par la foi,
+    description: `UFP – Union pour le progrés est une communauté unie par la foi,
                 la compassion, la solidarité et un engagement commun envers
                 l'humanité. Ce qui a commencé en 2017 avec cinq amis et
-                seulement 450 dollars est devenu une communauté engagée,
+                450 dollars pour soutenir un ami est devenu une communauté engagée,
                 fondée sur la conviction que personne ne devrait affronter
                 seul les défis de la vie. Dans les moments de deuil, de
                 difficulté et de célébration, nous restons unis, nous nous
                 soutenons mutuellement et tendons la main à ceux qui en ont
                 besoin. Notre engagement va au-delà de notre propre
-                communauté : nous soutenons les familles vulnérables,
+                communauté: nous soutenons les familles vulnérables,
                 faisons avancer des initiatives humanitaires, investissons
                 dans le développement communautaire et contribuons à
                 transformer des vies grâce à des projets tels que l'accès
                 à l'eau potable.`,
     member_login: "Connexion des membres",
     join_us: "Rejoignez-nous",
+    image_descriptions: {
+        gambiaWell: "Construction d'un puits dans un village isolé de Gambie. En complément du puits, l'UFP a fourni et installé un réservoir de stockage d'eau ainsi que des panneaux solaires afin d'assurer l'approvisionnement en eau de manière autonome, sans raccordement au réseau électrique.",
+        memberPicture: ""
+    },
     footer: `©${year} UFP. Tous droits réservés`
 }, 
 

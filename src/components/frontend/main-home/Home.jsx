@@ -64,7 +64,11 @@ const Home = () => {
               }}
             />
             <p className="image-description">
-              {workImages[imageIndex].description}
+              {
+                t.home_page.image_descriptions[
+                  workImages[imageIndex].descriptionKey
+                ]
+              }
             </p>
           </div>
         </div>

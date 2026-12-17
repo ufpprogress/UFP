@@ -37,7 +37,7 @@ home_page: {
     title: "From Five Friends to a Stronger Community.",
     description: `UFP – Union for Progress is a community united by faith,
                 compassion, solidarity, and a shared commitment to humanity.
-                What began in 2017 with five friends and just $450 has grown
+                What began in 2017 with five friends and just $450 to support a friend has grown
                 into a meaningful community built on the belief that no one
                 should face life's challenges alone. Through moments of loss,
                 hardship, and celebration, we stand together, lifting one
@@ -48,6 +48,10 @@ home_page: {
                 through projects such as access to clean water.`,
     member_login: "Member Login",
     join_us: "Join Us",
+    image_descriptions: {
+        gambiaWell:"Contruction of a well in a remote village in Gambia. In addition to the well, UFP offered and implemented a storage water tank and a solar panels for off-grid water supply.",
+        memberPicture:""
+    }, 
     footer: `©${year} UFP. All rights reserved`
 }, 
 

@@ -95,6 +95,119 @@ using (
   )
 );
 
+create table if not exists public.agenda_post_likes (
+  agenda_post_id uuid not null
+    references public.agenda_posts(id) on delete cascade,
+  member_id uuid not null
+    references public.members(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (agenda_post_id, member_id)
+);
+
+grant select, insert, delete
+  on table public.agenda_post_likes to authenticated;
+
+alter table public.agenda_post_likes enable row level security;
+
+drop policy if exists "Active members can read their own agenda post likes"
+  on public.agenda_post_likes;
+create policy "Active members can read their own agenda post likes"
+on public.agenda_post_likes
+for select
+to authenticated
+using (
+  member_id = (select auth.uid())
+  and exists (
+    select 1
+    from public.members m
+    where m.id = (select auth.uid())
+      and m.status = 'active'
+      and m.role in ('member', 'board')
+  )
+);
+
+drop policy if exists "Active members can like other members agenda posts"
+  on public.agenda_post_likes;
+create policy "Active members can like other members agenda posts"
+on public.agenda_post_likes
+for insert
+to authenticated
+with check (
+  member_id = (select auth.uid())
+  and exists (
+    select 1
+    from public.members m
+    where m.id = (select auth.uid())
+      and m.status = 'active'
+      and m.role in ('member', 'board')
+  )
+  and exists (
+    select 1
+    from public.agenda_posts post
+    where post.id = agenda_post_likes.agenda_post_id
+      and post.owner_id <> (select auth.uid())
+  )
+);
+
+drop policy if exists "Active members can remove their own agenda post likes"
+  on public.agenda_post_likes;
+create policy "Active members can remove their own agenda post likes"
+on public.agenda_post_likes
+for delete
+to authenticated
+using (
+  member_id = (select auth.uid())
+  and exists (
+    select 1
+    from public.members m
+    where m.id = (select auth.uid())
+      and m.status = 'active'
+      and m.role in ('member', 'board')
+  )
+);
+
+create or replace function public.get_agenda_post_like_summary(
+  p_post_ids uuid[]
+)
+returns table (
+  agenda_post_id uuid,
+  like_count bigint,
+  liked_by_me boolean
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $function$
+  select
+    requested.post_id,
+    count(like_row.member_id)::bigint,
+    coalesce(
+      bool_or(like_row.member_id = (select auth.uid())),
+      false
+    )
+  from unnest(p_post_ids) as requested(post_id)
+  join public.agenda_posts post
+    on post.id = requested.post_id
+  left join public.agenda_post_likes like_row
+    on like_row.agenda_post_id = post.id
+  where exists (
+    select 1
+    from public.members viewer
+    where viewer.id = (select auth.uid())
+      and viewer.status = 'active'
+      and viewer.role in ('member', 'board')
+  )
+  group by requested.post_id;
+$function$;
+
+revoke all
+  on function public.get_agenda_post_like_summary(uuid[])
+  from public;
+grant execute
+  on function public.get_agenda_post_like_summary(uuid[])
+  to authenticated;
+
 -- Expose only the names of members who own agenda posts to active members.
 create or replace view public.agenda_post_authors
 with (security_barrier = true)

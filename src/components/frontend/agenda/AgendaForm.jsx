@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 
 const AgendaForm = ({ post, onSave, onCancel, isSaving = false }) => {
-  const [title, setTitle] = useState(post?.title || "");
+  const [title, setTitle] = useState(post?.agenda_title || "");
   const [description, setDescription] = useState(post?.description || "");
 
   const { t } = useLanguage();
