@@ -7,6 +7,8 @@ month = now.month
 year = now.year
 today = f"{month}/{day}/{year}"
 
+print(today)
+
 organization_knowledge = {
 
     # ==========================================
